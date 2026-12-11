@@ -1,0 +1,10 @@
+import { BookOpen, Pencil, Star, Trash2, X } from 'lucide-react';
+import type { Book } from '../types';
+interface Props { book: Book | null; onClose: () => void; onEdit: (book: Book) => void; onDelete: (book: Book) => void; }
+export default function BookDetailsModal({ book, onClose, onEdit, onDelete }: Props) {
+  if (!book) return null;
+  return <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}><section className="modal-card detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div className="detail-top"><div className={`detail-cover cover-${book.coverTone || 'sand'}`}><BookOpen size={34}/><span>{book.title}</span></div><div className="detail-main"><div className="modal-head"><p className="eyebrow">КАРТОЧКА КНИГИ</p><button className="icon-btn" onClick={onClose} aria-label="Закрыть"><X/></button></div><h2 id="detail-title">{book.title}</h2><p className="detail-author">{book.author}</p><div className="detail-tags"><span className={`status status-${book.status === 'Прочитана' ? 'done' : book.status === 'Читаю' ? 'reading' : 'planned'}`}>{book.status}</span><span>{book.genre || 'Без жанра'}</span>{book.year && <span>{book.year}</span>}</div>{book.rating > 0 && <div className="rating-line large">{Array.from({length:5},(_,i)=><Star key={i} size={15} fill={i<book.rating?'currentColor':'none'}/>)}</div>}<div className="detail-actions"><button className="button button-primary" onClick={() => onEdit(book)}><Pencil size={16}/> Редактировать</button><button className="button button-ghost danger-button" onClick={() => onDelete(book)}><Trash2 size={16}/> Удалить</button></div></div></div>
+    <div className="detail-texts"><section><div className="text-section-title"><h3>Аннотация</h3><span>О КНИГЕ</span></div><p>{book.annotation || 'Аннотация пока не добавлена.'}</p></section><section><div className="text-section-title"><h3>Мой пересказ</h3><span>ЛИЧНЫЕ ЗАМЕТКИ</span></div><p>{book.summary || 'Ты ещё не добавил(а) собственный пересказ. Нажми «Редактировать», чтобы записать свои мысли.'}</p></section></div>
+  </section></div>;
+}

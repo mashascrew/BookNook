@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/db.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/bookcard.tsx","./src/components/bookdetailsmodal.tsx","./src/components/bookformmodal.tsx","./src/components/header.tsx","./src/data/samplebooks.ts","./src/pages/home.tsx"],"version":"5.9.3"}
